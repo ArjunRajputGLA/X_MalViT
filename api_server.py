@@ -458,19 +458,8 @@ def stop_training():
 # ==================== 5. SOTA BENCHMARKS & CONFUSION MATRIX ====================
 @app.get("/api/benchmarks")
 def get_benchmarks():
-    # Exact Table II from Papers/X-MalViT_Research_Paper.pdf (1,868-image stratified split)
+    # Neural network comparison from Table II of Papers/X-MalViT_Research_Paper.pdf (1,868-image stratified split)
     benchmark_models = [
-        {
-            "model": "Random forest [25]",
-            "input_format": "192 image statistics",
-            "parameters": "—",
-            "accuracy": 99.14,
-            "ci_95": "98.61–99.47",
-            "errors": 16,
-            "weighted_f1": 99.15,
-            "macro_f1": 98.00,
-            "latency": "0.07 ms (CPU)"
-        },
         {
             "model": "MalConv-style 1-D CNN [10]",
             "input_format": "50,176-byte sequence",

@@ -329,7 +329,7 @@ export const Module4Benchmark: React.FC = () => {
             </table>
           </div>
           <p className="text-[12px] text-muted mt-3 leading-[1.5]">
-            Single-image batch-1 forward latency measured on an NVIDIA RTX 4050 Laptop GPU unless marked CPU. Random forest and MobileNetV2 score 5–7 fewer errors on clean data with overlapping 95% Wilson intervals; robustness and patch-level explainability differentiate X-MalViT.
+            Single-image batch-1 forward latency measured on an NVIDIA RTX 4050 Laptop GPU. MobileNetV2 scores 5 fewer errors on clean data with overlapping 95% Wilson intervals, while X-MalViT runs 2.2× faster (3.79 ms vs 8.51 ms) with fewer parameters and patch-level Grad-CAM.
           </p>
         </CardContent>
       </Card>
