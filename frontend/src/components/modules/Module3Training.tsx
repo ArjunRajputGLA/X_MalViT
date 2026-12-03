@@ -532,7 +532,7 @@ export const Module3Training: React.FC = () => {
                     </span>
                     <p className="text-[12px] text-muted leading-[1.5] mt-0.5">
                       {clientGpu?.hasHardwareGpu
-                        ? `Your device browser reports ${clientGpu.fullName}, but the connected backend server runs on CPU (Vercel cloud functions do not have GPUs). PyTorch will fall back to CPU unless you run api_server.py locally on your GPU machine.`
+                        ? `Your device browser reports ${clientGpu.kindLabel.toLowerCase()} (${clientGpu.fullName}), but the connected backend server runs on CPU (Vercel cloud functions do not have GPUs). PyTorch will fall back to CPU unless you run api_server.py locally on your GPU machine.`
                         : "You have selected GPU mode on a CPU-only backend host. The PyTorch training engine will catch this, route execution to CPU Host Cores, and stream diagnostic warnings in the console."}
                     </p>
                   </div>
@@ -759,12 +759,22 @@ export const Module3Training: React.FC = () => {
                 <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
                   <dt className="text-muted">Your Device GPU</dt>
                   <dd
-                    title={clientGpu?.fullName}
-                    className={`font-mono font-medium text-right truncate max-w-[220px] ${
+                    title={
+                      clientGpu
+                        ? `${clientGpu.kindLabel}: ${clientGpu.fullName}${
+                            clientGpu.secondaryName ? ` | Secondary: ${clientGpu.secondaryName}` : ""
+                          }`
+                        : undefined
+                    }
+                    className={`font-mono font-medium text-right truncate max-w-[230px] ${
                       clientGpu?.hasHardwareGpu ? "text-accent" : "text-muted"
                     }`}
                   >
-                    {clientGpu ? clientGpu.shortName : "Detecting..."}
+                    {clientGpu
+                      ? clientGpu.hasHardwareGpu
+                        ? `${clientGpu.kind === "dedicated" ? "Dedicated" : "Integrated"} • ${clientGpu.shortName}`
+                        : clientGpu.shortName
+                      : "Detecting..."}
                   </dd>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">

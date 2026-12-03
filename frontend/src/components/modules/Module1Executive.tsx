@@ -421,12 +421,22 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
               <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
                 <dt className="text-muted">Your Device GPU</dt>
                 <dd
-                  title={clientGpu?.fullName}
-                  className={`font-mono font-medium text-right truncate max-w-[190px] ${
+                  title={
+                    clientGpu
+                      ? `${clientGpu.kindLabel}: ${clientGpu.fullName}${
+                          clientGpu.secondaryName ? ` | Secondary: ${clientGpu.secondaryName}` : ""
+                        }`
+                      : undefined
+                  }
+                  className={`font-mono font-medium text-right truncate max-w-[210px] ${
                     clientGpu?.hasHardwareGpu ? "text-accent" : "text-muted"
                   }`}
                 >
-                  {clientGpu ? clientGpu.shortName : "Detecting..."}
+                  {clientGpu
+                    ? clientGpu.hasHardwareGpu
+                      ? `${clientGpu.kind === "dedicated" ? "Dedicated" : "Integrated"} • ${clientGpu.shortName}`
+                      : clientGpu.shortName
+                    : "Detecting..."}
                 </dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
@@ -450,7 +460,11 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
             </dl>
             {!systemStatus?.cuda_available && clientGpu?.hasHardwareGpu && (
               <p className="text-[11px] text-muted leading-[1.45]">
-                Browser detected <span className="font-mono text-ink">{clientGpu.fullName}</span>. Cloud inference runs on server CPU; run <span className="font-mono text-ink">api_server.py</span> locally to execute PyTorch on your GPU.
+                Browser detected {clientGpu.kindLabel.toLowerCase()} <span className="font-mono text-ink">{clientGpu.fullName}</span>
+                {clientGpu.secondaryName ? (
+                  <> (plus <span className="font-mono text-ink">{clientGpu.secondaryName}</span>)</>
+                ) : null}
+                . Cloud inference runs on server CPU; run <span className="font-mono text-ink">api_server.py</span> locally to execute PyTorch on your GPU.
               </p>
             )}
 

@@ -154,7 +154,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <div
             title={
               !systemStatus.cuda_available && clientGpu?.hasHardwareGpu
-                ? `Backend PyTorch runs on ${systemStatus.device_name || "CPU Host"}; browser detected client GPU: ${clientGpu.fullName}. Run api_server.py locally to use CUDA.`
+                ? `Backend PyTorch runs on ${systemStatus.device_name || "CPU Host"}; browser detected ${clientGpu.kindLabel}: ${clientGpu.fullName}${clientGpu.secondaryName ? ` (+ ${clientGpu.secondaryName})` : ""}. Run api_server.py locally to use CUDA.`
                 : undefined
             }
             className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-chip bg-surface border border-line text-[13px] font-medium tabular-nums"
@@ -166,8 +166,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             {!systemStatus.cuda_available && clientGpu?.hasHardwareGpu && (
               <>
                 <span className="text-line">&bull;</span>
-                <span className="text-accent font-mono text-[12px] max-w-[170px] truncate">
-                  Device: {clientGpu.shortName}
+                <span className="text-accent font-mono text-[12px] max-w-[220px] truncate">
+                  {clientGpu.kind === "dedicated" ? "Dedicated" : "Integrated"}: {clientGpu.shortName}
                 </span>
               </>
             )}
