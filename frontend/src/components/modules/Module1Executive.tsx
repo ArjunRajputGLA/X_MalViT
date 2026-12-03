@@ -103,10 +103,13 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
       {/* 4 KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {/* Card 1: Accuracy */}
-        <Card className="group p-6 flex flex-col justify-between">
+        <Card className="group relative overflow-hidden p-6 flex flex-col justify-between">
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-ok to-cyan" />
           <div className="flex items-center justify-between text-muted text-[13px] font-medium">
             <span>{typeof systemStatus?.checkpoint_accuracy === "number" ? "Live Checkpoint Accuracy" : "Paper Optimal Accuracy"}</span>
-            <TrendingUp className="w-4 h-4 text-muted group-hover:text-accent transition-colors flex-shrink-0" />
+            <span className="w-8 h-8 rounded-tile bg-ok-soft text-ok-ink flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <TrendingUp className="w-4 h-4" />
+            </span>
           </div>
           <div className="mt-3">
             <div className="text-[40px] leading-[1.2] font-semibold text-ink tabular-nums">
@@ -119,10 +122,13 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
         </Card>
 
         {/* Card 2: Threat Families */}
-        <Card className="group p-6 flex flex-col justify-between">
+        <Card className="group relative overflow-hidden p-6 flex flex-col justify-between">
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-violet to-indigo" />
           <div className="flex items-center justify-between text-muted text-[13px] font-medium">
             <span>Threat Families</span>
-            <Database className="w-4 h-4 text-muted group-hover:text-accent transition-colors flex-shrink-0" />
+            <span className="w-8 h-8 rounded-tile bg-violet-soft text-violet-ink flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <Database className="w-4 h-4" />
+            </span>
           </div>
           <div className="mt-3">
             <div className="text-[40px] leading-[1.2] font-semibold text-ink tabular-nums">
@@ -135,10 +141,13 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
         </Card>
 
         {/* Card 3: Inference Latency */}
-        <Card className="group p-6 flex flex-col justify-between">
+        <Card className="group relative overflow-hidden p-6 flex flex-col justify-between">
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-cyan to-accent" />
           <div className="flex items-center justify-between text-muted text-[13px] font-medium">
             <span>Paper GPU Latency</span>
-            <Zap className="w-4 h-4 text-muted group-hover:text-accent transition-colors flex-shrink-0" />
+            <span className="w-8 h-8 rounded-tile bg-cyan-soft text-cyan-ink flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <Zap className="w-4 h-4" />
+            </span>
           </div>
           <div className="mt-3">
             <div className="text-[40px] leading-[1.2] font-semibold text-ink tabular-nums">
@@ -151,10 +160,13 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
         </Card>
 
         {/* Card 4: Parameters */}
-        <Card className="group p-6 flex flex-col justify-between">
+        <Card className="group relative overflow-hidden p-6 flex flex-col justify-between">
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-indigo to-accent" />
           <div className="flex items-center justify-between text-muted text-[13px] font-medium">
             <span>Model Footprint</span>
-            <Cpu className="w-4 h-4 text-muted group-hover:text-accent transition-colors flex-shrink-0" />
+            <span className="w-8 h-8 rounded-tile bg-indigo-soft text-indigo-ink flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <Cpu className="w-4 h-4" />
+            </span>
           </div>
           <div className="mt-3">
             <div className="text-[40px] leading-[1.2] font-semibold text-ink tabular-nums">
@@ -196,7 +208,7 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 style={{ transformOrigin: "left center" }}
-                className="hidden sm:block absolute top-4 left-[10%] right-[10%] h-[2px] bg-accent z-0"
+                className="hidden sm:block absolute top-4 left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-accent via-cyan to-ok z-0"
               />
 
               {/* Mobile vertical track + drawing line */}
@@ -206,12 +218,19 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
                 animate={{ scaleY: 1 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 style={{ transformOrigin: "center top" }}
-                className="sm:hidden absolute left-[15px] top-4 bottom-6 w-[2px] bg-accent z-0"
+                className="sm:hidden absolute left-[15px] top-4 bottom-6 w-[2px] bg-gradient-to-b from-accent via-cyan to-ok z-0"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-5 sm:gap-3 relative z-10">
                 {PIPELINE_STAGES.map((stage, idx) => {
                   const Icon = stage.icon;
+                  const stageColors = [
+                    { bg: "var(--accent-soft)", fg: "var(--accent)", border: "var(--accent)" },
+                    { bg: "var(--indigo-soft)", fg: "var(--indigo-ink)", border: "var(--indigo)" },
+                    { bg: "var(--cyan-soft)", fg: "var(--cyan-ink)", border: "var(--cyan)" },
+                    { bg: "var(--violet-soft)", fg: "var(--violet-ink)", border: "var(--violet)" },
+                    { bg: "var(--ok-soft)", fg: "var(--ok-ink)", border: "var(--ok)" },
+                  ][idx] || { bg: "var(--accent-soft)", fg: "var(--accent)", border: "var(--accent)" };
                   return (
                     <div
                       key={stage.step}
@@ -224,9 +243,9 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
                           borderColor: "var(--line)",
                         }}
                         animate={{
-                          backgroundColor: "var(--accent-soft)",
-                          color: "var(--accent)",
-                          borderColor: "var(--accent)",
+                          backgroundColor: stageColors.bg,
+                          color: stageColors.fg,
+                          borderColor: stageColors.border,
                         }}
                         transition={{ delay: idx * 0.12, duration: 0.18 }}
                         className="w-8 h-8 rounded-full border-2 flex items-center justify-center font-semibold text-[12px] tabular-nums flex-shrink-0 bg-surface transition-all duration-200 group-hover:scale-110 group-hover:ring-4 group-hover:ring-accent-soft"
@@ -368,12 +387,16 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
               <AnimatedNumber value={accuracyFormatted} />
             </div>
             
-            <AnimatedBar percentage={accuracyPctValue} className="mt-3 mb-4" />
+            <AnimatedBar
+              percentage={accuracyPctValue}
+              className="mt-3 mb-4"
+              barClassName="bg-gradient-to-r from-accent via-indigo to-ok"
+            />
 
             {/* 3-Column Row Split by Hairlines */}
             <div className="grid grid-cols-3 divide-x divide-line text-center pt-4 border-t border-line">
               <div className="px-2">
-                <div className="text-ink font-semibold text-[16px] leading-[1.2] tabular-nums">
+                <div className="text-ok-ink font-semibold text-[16px] leading-[1.2] tabular-nums">
                   <AnimatedNumber value={
                     typeof systemStatus?.checkpoint_macro_f1 === "number"
                       ? `${(systemStatus.checkpoint_macro_f1 * 100).toFixed(1)}%`

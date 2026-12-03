@@ -104,6 +104,7 @@ export const Module6Manuscript: React.FC = () => {
     <div className="space-y-6">
       {/* 1. Research Paper Identity & Publication Hero */}
       <Card className="overflow-hidden relative">
+        <div className="absolute inset-x-0 top-0 h-[3px] z-20 bg-gradient-to-r from-accent via-indigo to-cyan" />
         {/* Faint byte-texture motif on right */}
         <div
           aria-hidden="true"
@@ -125,10 +126,10 @@ export const Module6Manuscript: React.FC = () => {
 
         <div className="relative z-10 p-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-2.5 py-0.5 rounded-chip text-[12px] font-medium bg-surface-2 text-muted border border-line">
+            <span className="px-2.5 py-0.5 rounded-chip text-[12px] font-medium bg-accent-soft text-accent border border-accent/20">
               IEEE Conference Publication
             </span>
-            <span className="px-2.5 py-0.5 rounded-chip text-[12px] font-medium bg-surface-2 text-muted border border-line">
+            <span className="px-2.5 py-0.5 rounded-chip text-[12px] font-medium bg-ok-soft text-ok-ink border border-ok/20">
               Camera-Ready Manuscript
             </span>
           </div>
@@ -269,8 +270,8 @@ export const Module6Manuscript: React.FC = () => {
               </p>
             </div>
 
-            <div className="group p-4 rounded-tile bg-surface-2 border border-line hover:border-accent/40 hover:bg-surface hover:-translate-y-0.5 hover:shadow-panel transition-all duration-200">
-              <div className="w-8 h-8 rounded-chip bg-accent-soft text-accent group-hover:bg-accent group-hover:text-on-accent group-hover:scale-105 transition-all duration-200 flex items-center justify-center mb-2.5">
+            <div className="group p-4 rounded-tile bg-surface-2 border border-line hover:border-violet/40 hover:bg-surface hover:-translate-y-0.5 hover:shadow-panel transition-all duration-200">
+              <div className="w-8 h-8 rounded-chip bg-violet-soft text-violet-ink group-hover:bg-violet group-hover:text-white group-hover:scale-105 transition-all duration-200 flex items-center justify-center mb-2.5">
                 <Network className="w-4 h-4" />
               </div>
               <div className="font-semibold text-[14px] text-ink">Overlay-Invariant Augmentation</div>
@@ -279,8 +280,8 @@ export const Module6Manuscript: React.FC = () => {
               </p>
             </div>
 
-            <div className="group p-4 rounded-tile bg-surface-2 border border-line hover:border-accent/40 hover:bg-surface hover:-translate-y-0.5 hover:shadow-panel transition-all duration-200">
-              <div className="w-8 h-8 rounded-chip bg-accent-soft text-accent group-hover:bg-accent group-hover:text-on-accent group-hover:scale-105 transition-all duration-200 flex items-center justify-center mb-2.5">
+            <div className="group p-4 rounded-tile bg-surface-2 border border-line hover:border-high/40 hover:bg-surface hover:-translate-y-0.5 hover:shadow-panel transition-all duration-200">
+              <div className="w-8 h-8 rounded-chip bg-high-soft text-high-ink group-hover:bg-high group-hover:text-white group-hover:scale-105 transition-all duration-200 flex items-center justify-center mb-2.5">
                 <Flame className="w-4 h-4" />
               </div>
               <div className="font-semibold text-[14px] text-ink">Penultimate-Token Grad-CAM</div>
@@ -289,8 +290,8 @@ export const Module6Manuscript: React.FC = () => {
               </p>
             </div>
 
-            <div className="group p-4 rounded-tile bg-surface-2 border border-line hover:border-accent/40 hover:bg-surface hover:-translate-y-0.5 hover:shadow-panel transition-all duration-200">
-              <div className="w-8 h-8 rounded-chip bg-accent-soft text-accent group-hover:bg-accent group-hover:text-on-accent group-hover:scale-105 transition-all duration-200 flex items-center justify-center mb-2.5">
+            <div className="group p-4 rounded-tile bg-surface-2 border border-line hover:border-ok/40 hover:bg-surface hover:-translate-y-0.5 hover:shadow-panel transition-all duration-200">
+              <div className="w-8 h-8 rounded-chip bg-ok-soft text-ok-ink group-hover:bg-ok group-hover:text-white group-hover:scale-105 transition-all duration-200 flex items-center justify-center mb-2.5">
                 <Cpu className="w-4 h-4" />
               </div>
               <div className="font-semibold text-[14px] text-ink">Transparent Benchmarking</div>

@@ -340,7 +340,7 @@ export const Module4Benchmark: React.FC = () => {
         <Card className="overflow-hidden">
           <CardHeader className="pb-4 border-b border-line bg-surface-2">
             <CardTitle className="flex items-center gap-2">
-              <SlidersHorizontal className="w-5 h-5 text-accent" />
+              <SlidersHorizontal className="w-5 h-5 text-indigo-ink" />
               Table III — Architectural &amp; Loss Ablations
             </CardTitle>
           </CardHeader>
@@ -374,7 +374,7 @@ export const Module4Benchmark: React.FC = () => {
         <Card className="overflow-hidden">
           <CardHeader className="pb-4 border-b border-line bg-surface-2">
             <CardTitle className="flex items-center gap-2">
-              <ShieldAlert className="w-5 h-5 text-accent" />
+              <ShieldAlert className="w-5 h-5 text-high-ink" />
               Table IV — End-of-File Overlay Robustness (% Acc)
             </CardTitle>
           </CardHeader>
@@ -480,7 +480,7 @@ export const Module4Benchmark: React.FC = () => {
         <Card className="overflow-hidden">
           <CardHeader className="pb-4 border-b border-line bg-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-2">
-              <Grid className="w-5 h-5 text-accent" />
+              <Grid className="w-5 h-5 text-cyan-ink" />
               25-Family Normalized Confusion Matrix (%)
             </CardTitle>
             {confusionMatrix.metadata && (

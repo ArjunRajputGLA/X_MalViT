@@ -115,7 +115,7 @@ function SidebarContent({
                 </motion.div>
               )}
               <div className={cn("relative z-10 flex items-center gap-2.5 min-w-0", isCollapsed && "justify-center")}>
-                <Icon className={cn("w-4 h-4 flex-shrink-0 transition-transform duration-150 group-hover:scale-110", isActive ? "text-accent" : "text-muted group-hover:text-ink")} />
+                <Icon className={cn("w-4 h-4 flex-shrink-0 transition-transform duration-150 group-hover:scale-110", isActive ? "text-accent" : "text-muted group-hover:text-accent")} />
                 {!isCollapsed && (
                   <span className="whitespace-nowrap">{item.label}</span>
                 )}
@@ -151,7 +151,7 @@ function SidebarContent({
               onClick={onBrandClick}
               aria-label={brandAriaLabel}
               title={brandTitle}
-              className="w-10 h-10 rounded-tile bg-accent flex items-center justify-center text-on-accent flex-shrink-0 cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="w-10 h-10 rounded-tile bg-gradient-to-br from-accent to-indigo flex items-center justify-center text-on-accent shadow-[0_3px_10px_color-mix(in_srgb,var(--accent)_28%,transparent)] flex-shrink-0 cursor-pointer hover:opacity-95 active:scale-[0.98] transition-all outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <ShieldCheck className="w-5 h-5" />
             </button>
@@ -195,7 +195,8 @@ function SidebarContent({
       {/* Bottom: Official IEEE Research Paper Reference Card (hidden when collapsed) */}
       {!isCollapsed && (
         <div className="pt-2">
-          <div className="bg-surface border border-line rounded-panel p-4 shadow-none">
+          <div className="relative overflow-hidden bg-surface border border-line rounded-panel p-4 shadow-none">
+            <div className="h-[3px] w-full bg-gradient-to-r from-accent via-indigo to-cyan absolute top-0 left-0 right-0" />
             <div className="mb-3">
               <div className="text-[13px] font-semibold text-ink leading-[1.2] line-clamp-1" title="X-MalViT: Explainable Vision Transformer">
                 X-MalViT Framework

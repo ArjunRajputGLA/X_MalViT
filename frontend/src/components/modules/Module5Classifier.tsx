@@ -22,19 +22,22 @@ import { BinaryDropzone } from "@/components/ui/BinaryDropzone";
 function getCategoryChipClass(category?: string): string {
   switch (category) {
     case "Worm":
-      return "bg-critical-soft text-critical-ink";
+      return "bg-critical-soft text-critical-ink border border-critical/20";
     case "Backdoor":
+      return "bg-high-soft text-high-ink border border-high/20";
     case "Trojan":
-      return "bg-high-soft text-high-ink";
+      return "bg-violet-soft text-violet-ink border border-violet/20";
     case "Trojan Downloader":
     case "Downloader":
+      return "bg-accent-soft text-accent border border-accent/20";
     case "Dialer":
-      return "bg-accent-soft text-accent";
+      return "bg-cyan-soft text-cyan-ink border border-cyan/20";
     case "PWS":
+      return "bg-indigo-soft text-indigo-ink border border-indigo/20";
     case "Rogue":
-      return "bg-ok-soft text-ok-ink";
+      return "bg-ok-soft text-ok-ink border border-ok/20";
     default:
-      return "bg-surface-2 text-muted";
+      return "bg-surface-2 text-muted border border-line";
   }
 }
 

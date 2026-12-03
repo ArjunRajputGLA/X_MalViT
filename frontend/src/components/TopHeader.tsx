@@ -5,7 +5,9 @@ import {
   Sparkles,
   PanelLeft,
   PanelLeftClose,
-  Menu
+  Menu,
+  Maximize2,
+  Minimize2
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ModuleKey } from "@/components/SidebarNav";
@@ -66,7 +68,48 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   const currentMeta = MODULE_TITLES[activeModule] || MODULE_TITLES.briefing;
   const headerRef = useRef<HTMLElement>(null);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const clientGpu = useClientGpu();
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      setIsFullscreen(Boolean(document.fullscreenElement || doc.webkitFullscreenElement));
+    };
+    syncFullscreen();
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    document.addEventListener("webkitfullscreenchange", syncFullscreen);
+    return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+      document.removeEventListener("webkitfullscreenchange", syncFullscreen);
+    };
+  }, []);
+
+  const handleToggleFullscreen = async () => {
+    try {
+      const doc = document as Document & {
+        webkitFullscreenElement?: Element | null;
+        webkitExitFullscreen?: () => Promise<void> | void;
+      };
+      const root = document.documentElement as HTMLElement & {
+        webkitRequestFullscreen?: () => Promise<void> | void;
+      };
+
+      if (document.fullscreenElement || doc.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen();
+        }
+      } else if (root.requestFullscreen) {
+        await root.requestFullscreen();
+      } else if (root.webkitRequestFullscreen) {
+        await root.webkitRequestFullscreen();
+      }
+    } catch {
+      // Ignore if browser blocks fullscreen outside user gesture
+    }
+  };
 
   useEffect(() => {
     const scrollParent = headerRef.current?.parentElement;
@@ -178,11 +221,26 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
 
         <ThemeToggle />
 
+        <button
+          type="button"
+          onClick={handleToggleFullscreen}
+          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+          title={isFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen dashboard"}
+          aria-pressed={isFullscreen}
+          className="w-8 h-8 rounded-chip bg-surface border border-line hover:bg-surface-2 hover:border-accent/40 text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        >
+          {isFullscreen ? (
+            <Minimize2 className="w-4 h-4 text-accent" />
+          ) : (
+            <Maximize2 className="w-4 h-4" />
+          )}
+        </button>
+
         {/* Quick Triage CTA */}
         <button
           type="button"
           onClick={() => onNavigate("classifier")}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-chip text-[13px] font-medium bg-accent hover:bg-accent/90 hover:shadow-[0_2px_12px_color-mix(in_srgb,var(--accent)_35%,transparent)] text-on-accent transition-all cursor-pointer active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface group"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-chip text-[13px] font-medium bg-gradient-to-r from-accent to-indigo hover:brightness-105 hover:shadow-[0_4px_14px_color-mix(in_srgb,var(--accent)_35%,transparent)] text-on-accent transition-all cursor-pointer active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface group"
         >
           <Sparkles className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-12" />
           <span className="hidden sm:inline">Run Threat Triage</span>
