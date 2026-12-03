@@ -424,29 +424,29 @@ export const Module4Benchmark: React.FC = () => {
         <CardHeader className="pb-4 border-b border-line bg-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
             <SlidersHorizontal className="w-5 h-5 text-accent" />
-            Architectural Rationale &amp; Experimental Scope
+            Why We Built It This Way
           </CardTitle>
-          <Badge variant="cyber">Included vs. Excluded</Badge>
+          <Badge variant="cyber">Included vs. Left Out</Badge>
         </CardHeader>
         <CardContent className="pt-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-[13px]">
             <div className="rounded-tile border border-line bg-surface-2/60 p-4 space-y-2.5">
               <div className="flex items-center gap-2 font-semibold text-ok-ink">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                <span>Why We Chose These Settings</span>
+                <span>What We Kept &amp; Why</span>
               </div>
               <ul className="space-y-2 text-[12px] text-muted leading-[1.55] list-disc pl-4">
                 <li>
-                  <strong className="text-ink">3 Layers (L = 3, 1.44M):</strong> Best accuracy (98.77%) &amp; Macro-F1 (96.91%) in Table III; avoids small-dataset overfitting while cutting MACs 5.5&times; vs. ResNet-18.
+                  <strong className="text-ink">3 Layers (1.44M weights):</strong> Gave the best balance of accuracy (98.77%) and rare-family score (96.91% Macro-F1) in Table III without overfitting our 7,471 training images.
                 </li>
                 <li>
-                  <strong className="text-ink">16&times;16 Patches (196 Tokens):</strong> Fine enough to isolate top-row file headers without quadratic token bloat.
+                  <strong className="text-ink">16&times;16 Patches (196 pieces):</strong> Small enough to read thin file-header rows clearly, while keeping the model fast.
                 </li>
                 <li>
-                  <strong className="text-ink">Batch Size 64 (FP16 AMP):</strong> Fits 6 GB RTX 4050 VRAM consistently across all neural baselines (not ablated in Table III).
+                  <strong className="text-ink">Batch Size 64:</strong> Chosen so all models train smoothly inside a 6 GB laptop GPU (not tested as a separate Table III setting).
                 </li>
                 <li>
-                  <strong className="text-ink">Penultimate-Layer Grad-CAM &amp; OA:</strong> Layer L&minus;1 yields non-zero spatial gradients (unlike layer L), and OA fixes 9.10% overlay collapse (93.68% survival).
+                  <strong className="text-ink">Second-to-Last Layer Grad-CAM &amp; OA:</strong> The final layer gives zero visual signal for patches, so we read heatmaps from the layer before it. Overlay training (OA) stops the model from crashing under dummy padding (93.68% vs. 9.10%).
                 </li>
               </ul>
             </div>
@@ -454,20 +454,20 @@ export const Module4Benchmark: React.FC = () => {
             <div className="rounded-tile border border-line bg-surface-2/60 p-4 space-y-2.5">
               <div className="flex items-center gap-2 font-semibold text-critical-ink">
                 <XCircle className="w-4 h-4 flex-shrink-0" />
-                <span>Why Others Were Excluded / Scope Boundaries</span>
+                <span>What We Left Out &amp; Why</span>
               </div>
               <ul className="space-y-2 text-[12px] text-muted leading-[1.55] list-disc pl-4">
                 <li>
-                  <strong className="text-ink">No L = 12 (5.45M) or P = 32 (49 Tokens):</strong> Both degrade Macro-F1 by 5.5&ndash;5.9 points from overfitting or header blurring.
+                  <strong className="text-ink">No 12-Layer Model or 32&times;32 Patches:</strong> 12 layers memorize too much on a small dataset, and 32&times;32 patches are too blurry for thin headers (both drop scores by ~5.5&ndash;5.9 points).
                 </li>
                 <li>
-                  <strong className="text-ink">No Classical Tree Row in Table II View:</strong> Non-neural Random Forest (99.14% on 192 handcrafted stats, cited in the paper) is omitted here to focus on deep neural architectures.
+                  <strong className="text-ink">No Random Forest Row in Table II:</strong> Classical tree baselines (99.14% in the paper) are left out here so Table II focuses only on deep learning models.
                 </li>
                 <li>
-                  <strong className="text-ink">No PE Section Names on Malimg:</strong> Malimg ships grayscale images without original executables, so Grad-CAM maps to patch coordinates and byte offsets only.
+                  <strong className="text-ink">No PE Section Names (.text / .rsrc):</strong> Malimg only contains grayscale images—not the original .exe files—so we report exact image patch &amp; byte positions instead of guessing section names.
                 </li>
                 <li>
-                  <strong className="text-ink">Paper Scope (Section VI):</strong> Single 80/20 split without multi-seed variance; overlays are synthetic image perturbations; temporal evaluation on newer corpora (e.g. BODMAS) is future work.
+                  <strong className="text-ink">Current Study Limits:</strong> Tested on one 80/20 split of Malimg (2011) with image-level padding attacks; testing on newer malware datasets over time (like BODMAS) is future work.
                 </li>
               </ul>
             </div>

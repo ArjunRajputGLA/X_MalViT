@@ -877,15 +877,15 @@ export const Module3Training: React.FC = () => {
         </div>
       </div>
 
-      {/* Design Rationale: What Was Chosen vs. Excluded */}
+      {/* Design Rationale: What Was Chosen vs. Left Out */}
       <Card className="overflow-hidden">
         <CardHeader className="pb-4 border-b border-line bg-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
             <Settings2 className="w-5 h-5 text-accent" />
-            Design Rationale: Why These Settings &amp; Exclusions
+            Why These Settings Were Chosen (and What Was Left Out)
           </CardTitle>
           <Badge variant="cyber" className="tabular-nums">
-            Paper Sections III &amp; V-B
+            Simple Guide
           </Badge>
         </CardHeader>
         <CardContent className="pt-6">
@@ -894,31 +894,31 @@ export const Module3Training: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-[13px] font-semibold text-ok-ink">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-                <span>What We Included &amp; Why</span>
+                <span>What We Put &amp; Why</span>
               </div>
               <div className="divide-y divide-line rounded-tile border border-line bg-surface-2/60 text-[13px]">
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">3 Encoder Layers (L = 3, 1.44M Params)</div>
+                  <div className="font-semibold text-ink">3 Transformer Layers (1.44M Weights)</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    Chosen via Table III depth ablation across L &isin; {"{3, 6, 12}"}. Achieves 98.77% accuracy &amp; 96.91% Macro-F1 (0.32 GMACs), matching L = 6 (98.72%) at half the parameters.
+                    We tested 3, 6, and 12 layers. 3 layers gave the best accuracy (98.77%) and rare-family score (96.91% Macro-F1)—same performance as 6 layers, with half the size.
                   </p>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">16&times;16 Patch Size (P = 16, 196 Tokens)</div>
+                  <div className="font-semibold text-ink">16&times;16 Patch Size (196 Pieces)</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    Preserves narrow initial file-header rows and fine-grained byte-texture transitions across 224&times;224 images.
+                    Splits each 224&times;224 malware image into 196 small tiles—detailed enough to spot thin file headers at the top of the binary.
                   </p>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">Batch Size 64 (FP16 Mixed Precision)</div>
+                  <div className="font-semibold text-ink">Batch Size 64</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    Sized for the 6 GB RTX 4050 VRAM (~117 AdamW steps/epoch over 7,471 samples). Note: batch size was fixed as a hardware fit rather than ablated in Table III; 16/32 are provided here for CPU or small-subset runs.
+                    Picked so the model trains smoothly and quickly inside a 6 GB laptop GPU (not tested as a separate experiment). Smaller sizes (16, 32) are included here for CPU runs.
                   </p>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">Label Smoothing (&epsilon; = 0.10) &amp; Optional OA</div>
+                  <div className="font-semibold text-ink">Label Smoothing (0.10) &amp; Optional OA</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    &epsilon; = 0.10 improves over 0.05 by +0.43% accuracy and +1.01% Macro-F1. Overlay-Invariant Augmentation (OA) trades 1.18% clean accuracy to retain 93.68% under 40% zero-byte overlays.
+                    Label smoothing (0.10) prevents overconfidence and boosts accuracy to 98.77%. Overlay Augmentation (OA) trains the model to ignore junk padding at the bottom of a file.
                   </p>
                 </div>
               </div>
@@ -928,31 +928,31 @@ export const Module3Training: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-[13px] font-semibold text-critical-ink">
                 <XCircle className="w-4 h-4 flex-shrink-0" />
-                <span>What We Excluded &amp; Why</span>
+                <span>What We Left Out &amp; Why</span>
               </div>
               <div className="divide-y divide-line rounded-tile border border-line bg-surface-2/60 text-[13px]">
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">Deeper Stacks (L = 12, 5.45M Params)</div>
+                  <div className="font-semibold text-ink">12-Layer Model (5.45M Weights)</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    Excluded as default because training from scratch on 7,471 images overfits—dropping accuracy to 97.16% and Macro-F1 by 5.50 points (91.41%).
+                    Left out as the default because with only 7,471 training images, a 12-layer transformer memorizes training data and drops accuracy to 97.16%.
                   </p>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">Coarse Patches (P = 32, 49 Tokens)</div>
+                  <div className="font-semibold text-ink">Larger 32&times;32 Patches (49 Pieces)</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    Excluded because larger 32&times;32 patches blur thin header boundaries, losing 1.8 points of accuracy (96.95%) and 5.7 points of Macro-F1 (91.03%).
+                    Left out because bigger patches blur small header details, causing rare-family accuracy (Macro-F1) to drop by nearly 6 points.
                   </p>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">ImageNet Pretraining / 3-Channel RGB</div>
+                  <div className="font-semibold text-ink">Pretrained ImageNet Models</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    Excluded to avoid ~86M-param natural-photo priors and keep single-channel byte-matrix inference at 3.4&ndash;3.8 ms on commodity 6 GB GPUs.
+                    Left out so the model stays tiny (1.44M vs. ~86M), works directly on 1-channel grayscale bytes, and predicts in under 4 ms.
                   </p>
                 </div>
                 <div className="p-3.5 space-y-1">
-                  <div className="font-semibold text-ink">CNN Baselines in This ViT Trainer</div>
+                  <div className="font-semibold text-ink">CNN Models Inside This Live Trainer</div>
                   <p className="text-[12px] text-muted leading-[1.55]">
-                    ResNet-18 (11.18M) and MobileNetV2 (2.26M) are evaluated in Paper Table II rather than mixed into the X-MalViT checkpoint engine, keeping live Grad-CAM inference strictly ViT-compatible.
+                    ResNet-18 and MobileNetV2 are compared in the Paper Benchmarks tab, while this live trainer only runs X-MalViT models so the Grad-CAM classifier always stays compatible.
                   </p>
                 </div>
               </div>
