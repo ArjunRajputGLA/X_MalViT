@@ -22,6 +22,7 @@ import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { AnimatedBar } from "@/components/ui/AnimatedBar";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Card } from "@/components/ui/card";
+import { useClientGpu } from "@/lib/useClientGpu";
 
 interface Module1ExecutiveProps {
   onNavigate?: (module: ModuleKey) => void;
@@ -64,6 +65,7 @@ const PIPELINE_STAGES = [
 export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }) => {
   const [overview, setOverview] = useState<any>(null);
   const [systemStatus, setSystemStatus] = useState<any>(null);
+  const clientGpu = useClientGpu();
 
   useEffect(() => {
     fetch("/api/dataset/overview")
@@ -411,9 +413,20 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
 
             <dl className="divide-y divide-line text-[13px]">
               <div className="py-2.5 first:pt-1 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
-                <dt className="text-muted">Compute Hardware</dt>
+                <dt className="text-muted">Backend Compute</dt>
                 <dd className="font-mono text-ink font-medium text-right tabular-nums">
                   {systemStatus?.device_name || "CPU Host"}
+                </dd>
+              </div>
+              <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
+                <dt className="text-muted">Your Device GPU</dt>
+                <dd
+                  title={clientGpu?.fullName}
+                  className={`font-mono font-medium text-right truncate max-w-[190px] ${
+                    clientGpu?.hasHardwareGpu ? "text-accent" : "text-muted"
+                  }`}
+                >
+                  {clientGpu ? clientGpu.shortName : "Detecting..."}
                 </dd>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
@@ -435,6 +448,11 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
                 </dd>
               </div>
             </dl>
+            {!systemStatus?.cuda_available && clientGpu?.hasHardwareGpu && (
+              <p className="text-[11px] text-muted leading-[1.45]">
+                Browser detected <span className="font-mono text-ink">{clientGpu.fullName}</span>. Cloud inference runs on server CPU; run <span className="font-mono text-ink">api_server.py</span> locally to execute PyTorch on your GPU.
+              </p>
+            )}
 
             <button
               onClick={() => onNavigate && onNavigate("classifier")}

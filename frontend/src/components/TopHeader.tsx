@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ModuleKey } from "@/components/SidebarNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { useClientGpu } from "@/lib/useClientGpu";
 
 interface TopHeaderProps {
   activeModule: ModuleKey;
@@ -65,6 +66,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   const currentMeta = MODULE_TITLES[activeModule] || MODULE_TITLES.briefing;
   const headerRef = useRef<HTMLElement>(null);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const clientGpu = useClientGpu();
 
   useEffect(() => {
     const scrollParent = headerRef.current?.parentElement;
@@ -149,9 +151,26 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       {/* Right Controls: Live Hardware Status + Theme Toggle + Quick Action CTA */}
       <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
         {systemStatus && (
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-chip bg-surface border border-line text-[13px] font-medium tabular-nums">
+          <div
+            title={
+              !systemStatus.cuda_available && clientGpu?.hasHardwareGpu
+                ? `Backend PyTorch runs on ${systemStatus.device_name || "CPU Host"}; browser detected client GPU: ${clientGpu.fullName}. Run api_server.py locally to use CUDA.`
+                : undefined
+            }
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-chip bg-surface border border-line text-[13px] font-medium tabular-nums"
+          >
             <span className={cn("w-2 h-2 rounded-full", statusDotClass)} />
-            <span className="font-medium text-ink">{systemStatus.cuda_available ? "CUDA GPU" : "CPU Host"}</span>
+            <span className="font-medium text-ink">
+              {systemStatus.cuda_available ? "CUDA GPU" : "CPU Server"}
+            </span>
+            {!systemStatus.cuda_available && clientGpu?.hasHardwareGpu && (
+              <>
+                <span className="text-line">&bull;</span>
+                <span className="text-accent font-mono text-[12px] max-w-[170px] truncate">
+                  Device: {clientGpu.shortName}
+                </span>
+              </>
+            )}
             <span className="text-line">&bull;</span>
             <span className="text-muted">{systemStatus.has_checkpoint ? "Checkpoint Ready" : "Awaiting Weights"}</span>
           </div>

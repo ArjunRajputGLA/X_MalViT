@@ -23,6 +23,7 @@ import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ExecutionConsole, ConsoleLogEntry } from "@/components/ui/ExecutionConsole";
+import { useClientGpu } from "@/lib/useClientGpu";
 
 interface EpochData {
   epoch: number;
@@ -144,6 +145,7 @@ export const Module3Training: React.FC = () => {
   const [epochHistory, setEpochHistory] = useState<EpochData[]>([]);
   const [completionMessage, setCompletionMessage] = useState<string | null>(null);
   const [logs, setLogs] = useState<TrainingLog[]>([]);
+  const clientGpu = useClientGpu();
 
   useEffect(() => {
     fetchStatus();
@@ -526,10 +528,12 @@ export const Module3Training: React.FC = () => {
                   <AlertTriangle className="w-4 h-4 text-high flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-[13px] block text-high">
-                      Notice: No NVIDIA CUDA GPU Detected on Host
+                      Notice: No NVIDIA CUDA GPU Detected on Backend Server
                     </span>
                     <p className="text-[12px] text-muted leading-[1.5] mt-0.5">
-                      You have selected GPU mode on a CPU-only host. The PyTorch training engine will catch this, route execution to CPU Host Cores, and stream clear diagnostic warnings in the terminal console.
+                      {clientGpu?.hasHardwareGpu
+                        ? `Your device browser reports ${clientGpu.fullName}, but the connected backend server runs on CPU (Vercel cloud functions do not have GPUs). PyTorch will fall back to CPU unless you run api_server.py locally on your GPU machine.`
+                        : "You have selected GPU mode on a CPU-only backend host. The PyTorch training engine will catch this, route execution to CPU Host Cores, and stream diagnostic warnings in the console."}
                     </p>
                   </div>
                 </motion.div>
@@ -750,6 +754,17 @@ export const Module3Training: React.FC = () => {
                           } VRAM)`
                         : "CUDA Requested (Host: CPU Fallback)"
                       : "CPU Host (x86_64 Multi-Core)"}
+                  </dd>
+                </div>
+                <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
+                  <dt className="text-muted">Your Device GPU</dt>
+                  <dd
+                    title={clientGpu?.fullName}
+                    className={`font-mono font-medium text-right truncate max-w-[220px] ${
+                      clientGpu?.hasHardwareGpu ? "text-accent" : "text-muted"
+                    }`}
+                  >
+                    {clientGpu ? clientGpu.shortName : "Detecting..."}
                   </dd>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-3 px-2 -mx-2 rounded-chip hover:bg-surface-2/80 transition-colors">
