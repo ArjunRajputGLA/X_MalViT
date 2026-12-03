@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Grid, ShieldAlert, ShieldCheck, SlidersHorizontal, Trophy } from "lucide-react";
+import { CheckCircle2, Grid, ShieldAlert, ShieldCheck, SlidersHorizontal, Trophy, XCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 function parseMetricNumber(val: string | number | undefined): number {
@@ -418,6 +418,62 @@ export const Module4Benchmark: React.FC = () => {
           </CardContent>
         </Card>
       </div>
+
+      {/* Design Decisions & Scope Boundaries */}
+      <Card className="overflow-hidden">
+        <CardHeader className="pb-4 border-b border-line bg-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <CardTitle className="flex items-center gap-2">
+            <SlidersHorizontal className="w-5 h-5 text-accent" />
+            Architectural Rationale &amp; Experimental Scope
+          </CardTitle>
+          <Badge variant="cyber">Included vs. Excluded</Badge>
+        </CardHeader>
+        <CardContent className="pt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-[13px]">
+            <div className="rounded-tile border border-line bg-surface-2/60 p-4 space-y-2.5">
+              <div className="flex items-center gap-2 font-semibold text-ok-ink">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                <span>Why We Chose These Settings</span>
+              </div>
+              <ul className="space-y-2 text-[12px] text-muted leading-[1.55] list-disc pl-4">
+                <li>
+                  <strong className="text-ink">3 Layers (L = 3, 1.44M):</strong> Best accuracy (98.77%) &amp; Macro-F1 (96.91%) in Table III; avoids small-dataset overfitting while cutting MACs 5.5&times; vs. ResNet-18.
+                </li>
+                <li>
+                  <strong className="text-ink">16&times;16 Patches (196 Tokens):</strong> Fine enough to isolate top-row file headers without quadratic token bloat.
+                </li>
+                <li>
+                  <strong className="text-ink">Batch Size 64 (FP16 AMP):</strong> Fits 6 GB RTX 4050 VRAM consistently across all neural baselines (not ablated in Table III).
+                </li>
+                <li>
+                  <strong className="text-ink">Penultimate-Layer Grad-CAM &amp; OA:</strong> Layer L&minus;1 yields non-zero spatial gradients (unlike layer L), and OA fixes 9.10% overlay collapse (93.68% survival).
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-tile border border-line bg-surface-2/60 p-4 space-y-2.5">
+              <div className="flex items-center gap-2 font-semibold text-critical-ink">
+                <XCircle className="w-4 h-4 flex-shrink-0" />
+                <span>Why Others Were Excluded / Scope Boundaries</span>
+              </div>
+              <ul className="space-y-2 text-[12px] text-muted leading-[1.55] list-disc pl-4">
+                <li>
+                  <strong className="text-ink">No L = 12 (5.45M) or P = 32 (49 Tokens):</strong> Both degrade Macro-F1 by 5.5&ndash;5.9 points from overfitting or header blurring.
+                </li>
+                <li>
+                  <strong className="text-ink">No Classical Tree Row in Table II View:</strong> Non-neural Random Forest (99.14% on 192 handcrafted stats, cited in the paper) is omitted here to focus on deep neural architectures.
+                </li>
+                <li>
+                  <strong className="text-ink">No PE Section Names on Malimg:</strong> Malimg ships grayscale images without original executables, so Grad-CAM maps to patch coordinates and byte offsets only.
+                </li>
+                <li>
+                  <strong className="text-ink">Paper Scope (Section VI):</strong> Single 80/20 split without multi-seed variance; overlays are synthetic image perturbations; temporal evaluation on newer corpora (e.g. BODMAS) is future work.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Real 25x25 Normalized Confusion Matrix */}
       {confusionMatrix && (

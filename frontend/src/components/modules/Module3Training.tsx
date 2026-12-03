@@ -16,7 +16,8 @@ import {
   Square,
   Loader2,
   ChevronDown,
-  LineChart
+  LineChart,
+  XCircle
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -875,6 +876,90 @@ export const Module3Training: React.FC = () => {
           </Card>
         </div>
       </div>
+
+      {/* Design Rationale: What Was Chosen vs. Excluded */}
+      <Card className="overflow-hidden">
+        <CardHeader className="pb-4 border-b border-line bg-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <CardTitle className="flex items-center gap-2">
+            <Settings2 className="w-5 h-5 text-accent" />
+            Design Rationale: Why These Settings &amp; Exclusions
+          </CardTitle>
+          <Badge variant="cyber" className="tabular-nums">
+            Paper Sections III &amp; V-B
+          </Badge>
+        </CardHeader>
+        <CardContent className="pt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Included Choices */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-ok-ink">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                <span>What We Included &amp; Why</span>
+              </div>
+              <div className="divide-y divide-line rounded-tile border border-line bg-surface-2/60 text-[13px]">
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">3 Encoder Layers (L = 3, 1.44M Params)</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    Chosen via Table III depth ablation across L &isin; {"{3, 6, 12}"}. Achieves 98.77% accuracy &amp; 96.91% Macro-F1 (0.32 GMACs), matching L = 6 (98.72%) at half the parameters.
+                  </p>
+                </div>
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">16&times;16 Patch Size (P = 16, 196 Tokens)</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    Preserves narrow initial file-header rows and fine-grained byte-texture transitions across 224&times;224 images.
+                  </p>
+                </div>
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">Batch Size 64 (FP16 Mixed Precision)</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    Sized for the 6 GB RTX 4050 VRAM (~117 AdamW steps/epoch over 7,471 samples). Note: batch size was fixed as a hardware fit rather than ablated in Table III; 16/32 are provided here for CPU or small-subset runs.
+                  </p>
+                </div>
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">Label Smoothing (&epsilon; = 0.10) &amp; Optional OA</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    &epsilon; = 0.10 improves over 0.05 by +0.43% accuracy and +1.01% Macro-F1. Overlay-Invariant Augmentation (OA) trades 1.18% clean accuracy to retain 93.68% under 40% zero-byte overlays.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Excluded Choices */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-critical-ink">
+                <XCircle className="w-4 h-4 flex-shrink-0" />
+                <span>What We Excluded &amp; Why</span>
+              </div>
+              <div className="divide-y divide-line rounded-tile border border-line bg-surface-2/60 text-[13px]">
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">Deeper Stacks (L = 12, 5.45M Params)</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    Excluded as default because training from scratch on 7,471 images overfits—dropping accuracy to 97.16% and Macro-F1 by 5.50 points (91.41%).
+                  </p>
+                </div>
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">Coarse Patches (P = 32, 49 Tokens)</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    Excluded because larger 32&times;32 patches blur thin header boundaries, losing 1.8 points of accuracy (96.95%) and 5.7 points of Macro-F1 (91.03%).
+                  </p>
+                </div>
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">ImageNet Pretraining / 3-Channel RGB</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    Excluded to avoid ~86M-param natural-photo priors and keep single-channel byte-matrix inference at 3.4&ndash;3.8 ms on commodity 6 GB GPUs.
+                  </p>
+                </div>
+                <div className="p-3.5 space-y-1">
+                  <div className="font-semibold text-ink">CNN Baselines in This ViT Trainer</div>
+                  <p className="text-[12px] text-muted leading-[1.55]">
+                    ResNet-18 (11.18M) and MobileNetV2 (2.26M) are evaluated in Paper Table II rather than mixed into the X-MalViT checkpoint engine, keeping live Grad-CAM inference strictly ViT-compatible.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Live PyTorch Console Stream (Uses Dark Token Scope) */}
       <ExecutionConsole
