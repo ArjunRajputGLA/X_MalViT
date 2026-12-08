@@ -94,7 +94,7 @@ export default function NotFound() {
               </Link>
 
               <a
-                href="/api/documents/X-MalViT_Research_Paper.pdf"
+                href="/api/documents/X-MalViT_IEEE_Paper.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-chip bg-surface-2 hover:bg-line/50 border border-line text-ink text-[13px] font-medium transition-colors"

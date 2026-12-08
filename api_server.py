@@ -626,11 +626,11 @@ def get_manuscripts():
         },
         "manuscripts": [
             {
-                "title": "X-MalViT Research Paper (6-Page IEEE Conference PDF)",
-                "filename": "X-MalViT_Research_Paper.pdf",
-                "size": _human_size(os.path.join(papers_dir, "X-MalViT_Research_Paper.pdf"), "1.89 MB"),
-                "description": "Complete 6-page IEEE manuscript covering 3-layer ViT architecture (1.44M params, 0.32 GMACs), Tables I–IV (clean benchmarks, ablations, overlay fragility & OA defense), penultimate-token Grad-CAM, and limitations.",
-                "url": "/api/documents/X-MalViT_Research_Paper.pdf"
+                "title": "X-MalViT IEEE Research Paper (6-Page Conference PDF)",
+                "filename": "X-MalViT_IEEE_Paper.pdf",
+                "size": _human_size(os.path.join(papers_dir, "X-MalViT_IEEE_Paper.pdf"), "282 KB"),
+                "description": "Latest 6-page IEEE conference manuscript: X-MalViT: A Compact Vision Transformer and Interactive Analysis Platform for Visual Malware Family Classification.",
+                "url": "/api/documents/X-MalViT_IEEE_Paper.pdf"
             },
             {
                 "title": "Malware Research Project Guide (Executive Blueprint)",
