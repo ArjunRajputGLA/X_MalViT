@@ -249,7 +249,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
       <motion.aside
         animate={{ width: isCollapsed ? 72 : 280 }}
         transition={{ type: "spring", stiffness: 350, damping: 32 }}
-        className="hidden lg:flex flex-shrink-0 bg-transparent h-screen flex-col justify-between py-5 px-3 z-20 select-none overflow-hidden relative"
+        className="hidden lg:flex flex-shrink-0 bg-transparent h-screen flex-col justify-between py-5 px-3 z-10 select-none overflow-hidden relative"
       >
         <SidebarContent
           activeModule={activeModule}

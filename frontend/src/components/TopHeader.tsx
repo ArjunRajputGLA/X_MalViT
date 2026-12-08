@@ -134,7 +134,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 min-h-16 py-3 flex-shrink-0 px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4 z-30 transition-all duration-200 border-b",
+        "sticky top-0 min-h-16 py-3 flex-shrink-0 px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4 z-10 transition-all duration-200 border-b",
         isScrolled
           ? "bg-surface/85 backdrop-blur-md border-line"
           : "bg-transparent border-transparent"
