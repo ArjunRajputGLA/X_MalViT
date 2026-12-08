@@ -202,13 +202,13 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
             {/* Connected 5-stage sequence: horizontal on sm+, vertical on mobile */}
             <div className="relative">
               {/* Desktop horizontal track + drawing line */}
-              <div className="hidden sm:block absolute top-4 left-[10%] right-[10%] h-[2px] bg-line z-0" />
+              <div className="hidden sm:block absolute top-[15px] left-[10%] right-[10%] h-[2px] bg-line z-0" />
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 style={{ transformOrigin: "left center" }}
-                className="hidden sm:block absolute top-4 left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-accent via-cyan to-ok z-0"
+                className="hidden sm:block absolute top-[15px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-accent via-cyan to-ok z-0"
               />
 
               {/* Mobile vertical track + drawing line */}
@@ -236,22 +236,24 @@ export const Module1Executive: React.FC<Module1ExecutiveProps> = ({ onNavigate }
                       key={stage.step}
                       className="group flex sm:flex-col items-start sm:items-center sm:text-center gap-3.5 sm:gap-2.5"
                     >
-                      <motion.div
-                        initial={{
-                          backgroundColor: "var(--surface-2)",
-                          color: "var(--muted)",
-                          borderColor: "var(--line)",
-                        }}
-                        animate={{
-                          backgroundColor: stageColors.bg,
-                          color: stageColors.fg,
-                          borderColor: stageColors.border,
-                        }}
-                        transition={{ delay: idx * 0.12, duration: 0.18 }}
-                        className="w-8 h-8 rounded-full border-2 flex items-center justify-center font-semibold text-[12px] tabular-nums flex-shrink-0 bg-surface transition-all duration-200 group-hover:scale-110 group-hover:ring-4 group-hover:ring-accent-soft"
-                      >
-                        {stage.step}
-                      </motion.div>
+                      <div className="w-8 h-8 rounded-full bg-surface ring-2 ring-surface flex-shrink-0 transition-transform duration-200 group-hover:scale-110">
+                        <motion.div
+                          initial={{
+                            backgroundColor: "var(--surface-2)",
+                            color: "var(--muted)",
+                            borderColor: "var(--line)",
+                          }}
+                          animate={{
+                            backgroundColor: stageColors.bg,
+                            color: stageColors.fg,
+                            borderColor: stageColors.border,
+                          }}
+                          transition={{ delay: idx * 0.12, duration: 0.18 }}
+                          className="w-full h-full rounded-full border-2 flex items-center justify-center font-semibold text-[12px] tabular-nums transition-shadow duration-200 group-hover:ring-4 group-hover:ring-accent-soft"
+                        >
+                          {stage.step}
+                        </motion.div>
+                      </div>
 
                       <div className="flex-1 sm:flex-initial min-w-0">
                         <div className="inline-flex items-center sm:justify-center gap-1.5 font-semibold text-[14px] text-ink">
